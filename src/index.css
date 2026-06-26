@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: #eefdf4;
+  --color-primary-100: #d8fadb;
+  --color-primary-200: #b4f5bf;
+  --color-primary-350: #8ded9f;
+  --color-primary-400: #4ade80;
+  --color-primary-450: #22c55e;
+  --color-primary-500: #15803d;
+  --color-primary-600: #166534;
+  --color-primary-650: #155c30;
+  --color-primary-700: #14532d;
+  --color-primary-750: #114d29;
+  --color-primary-800: #0f4625;
+  --color-primary-850: #093b1d;
+  --color-primary-900: #022c16;
+  --color-primary-950: #011c0f;
+
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* Custom Glassmorphism Panels */
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-card {
+  background: rgba(11, 31, 20, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dark .glass-panel {
+  background: rgba(3, 14, 8, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Masonry Grid Utilities */
+@utility masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-auto-rows: 250px;
+  grid-auto-flow: dense;
+  gap: 20px;
+}
+
+@utility masonry-item-tall {
+  grid-row: span 2;
+}
+
+@utility masonry-item-wide {
+  grid-column: span 2;
+}
+
+/* Custom Scrollbar */
+@utility scrollbar-none {
+  scrollbar-width: none; /* Firefox */
+  &::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Theme Transitions */
+@utility transition-theme {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+iframe {
+  border: none;
+}
+
+/* Admin Console Light Mode Overrides */
+:root:not(.dark) .admin-console-wrapper {
+  color: #374151 !important; /* text-gray-700 */
+}
+
+:root:not(.dark) .admin-console-wrapper h1,
+:root:not(.dark) .admin-console-wrapper h2,
+:root:not(.dark) .admin-console-wrapper h3,
+:root:not(.dark) .admin-console-wrapper h4,
+:root:not(.dark) .admin-console-wrapper h5,
+:root:not(.dark) .admin-console-wrapper h6,
+:root:not(.dark) .admin-console-wrapper .text-white {
+  color: #111827 !important; /* text-gray-900 */
+}
+
+:root:not(.dark) .admin-console-wrapper .text-gray-100 {
+  color: #1f2937 !important;
+}
+
+:root:not(.dark) .admin-console-wrapper .text-gray-300 {
+  color: #374151 !important; /* text-gray-700 */
+}
+
+:root:not(.dark) .admin-console-wrapper .text-gray-400 {
+  color: #4b5563 !important; /* text-gray-600 */
+}
+
+:root:not(.dark) .admin-console-wrapper .text-gray-450 {
+  color: #4b5563 !important;
+}
+
+:root:not(.dark) .admin-console-wrapper .text-primary-400,
+:root:not(.dark) .admin-console-wrapper .text-primary-450,
+:root:not(.dark) .admin-console-wrapper .text-emerald-450 {
+  color: #059669 !important; /* text-emerald-600 */
+}
+
+/* Backgrounds & Panels */
+:root:not(.dark) .admin-console-wrapper .bg-\[\#081b10\]\/60 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+:root:not(.dark) .admin-console-wrapper .bg-\[\#081b10\]\/40 {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+:root:not(.dark) .admin-console-wrapper .bg-\[\#020a05\]\/50 {
+  background-color: #f9fafb !important; /* gray-50 */
+}
+
+:root:not(.dark) .admin-console-wrapper .bg-\[\#020a05\]\/80 {
+  background-color: #f3f4f6 !important; /* gray-100 */
+}
+
+:root:not(.dark) .admin-console-wrapper .bg-\[\#081b10\] {
+  background-color: #ffffff !important;
+}
+
+/* Borders & Dividers */
+:root:not(.dark) .admin-console-wrapper .border-green-950\/30,
+:root:not(.dark) .admin-console-wrapper .border-green-950\/35,
+:root:not(.dark) .admin-console-wrapper .border-green-950\/40,
+:root:not(.dark) .admin-console-wrapper .border-green-905\/30,
+:root:not(.dark) .admin-console-wrapper .border-green-900\/30,
+:root:not(.dark) .admin-console-wrapper .border-green-900\/40 {
+  border-color: #e5e7eb !important; /* border-gray-200 */
+}
+
+:root:not(.dark) .admin-console-wrapper .divide-green-950\/15 > * + * {
+  border-color: #e5e7eb !important;
+}
+
+/* Hover States & Action Buttons */
+:root:not(.dark) .admin-console-wrapper .hover\:bg-green-950\/5:hover {
+  background-color: #f3f4f6 !important; /* hover:bg-gray-100 */
+}
+
+:root:not(.dark) .admin-console-wrapper .bg-green-950\/40 {
+  background-color: #f0fdf4 !important; /* bg-green-50 */
+}
+
+:root:not(.dark) .admin-console-wrapper .bg-green-950\/30 {
+  background-color: #f0fdf4 !important; /* bg-green-50 */
+}
+
+:root:not(.dark) .admin-console-wrapper .bg-green-950\/15 {
+  background-color: #f3f4f6 !important; /* bg-gray-100 */
+  color: #374151 !important;
+}
+
+:root:not(.dark) .admin-console-wrapper .hover\:bg-green-950\/45:hover {
+  background-color: #e5e7eb !important; /* hover:bg-gray-200 */
+}
+
+:root:not(.dark) .admin-console-wrapper .text-gray-400.hover\:text-white:hover {
+  color: #111827 !important;
+}
+
+:root:not(.dark) .admin-console-wrapper input,
+:root:not(.dark) .admin-console-wrapper textarea,
+:root:not(.dark) .admin-console-wrapper select {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border-color: #d1d5db !important; /* border-gray-300 */
+}
+
+:root:not(.dark) .admin-console-wrapper input::placeholder,
+:root:not(.dark) .admin-console-wrapper textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Forms & labels in settings */
+:root:not(.dark) .admin-console-wrapper form {
+  color: #374151 !important;
+}
+
+:root:not(.dark) .admin-console-wrapper label {
+  color: #4b5563 !important;
+}
