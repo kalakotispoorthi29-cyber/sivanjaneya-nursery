@@ -1,17 +1,17 @@
-import { 
-  collection, 
-  doc, 
-  getDocs, 
-  getDoc, 
-  setDoc, 
-  addDoc, 
-  updateDoc, 
-  deleteDoc, 
-  query, 
-  where, 
-  orderBy 
+import {
+  collection,
+  doc,
+  getDocs,
+  getDoc,
+  setDoc,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  orderBy
 } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+
 import { db as firestoreDb, isFirebaseInitialized, storage } from './firebase';
 
 // SEED DATA FOR DEMO MODE
@@ -353,7 +353,7 @@ const initializeSeeds = () => {
   if (!localStorage.getItem('nursery_notifications')) {
     localStorage.setItem('nursery_notifications', JSON.stringify(SEED_NOTIFICATIONS));
   }
-  
+
   // Check if we need to update the default settings or prompt template in local storage
   const existingSettings = localStorage.getItem('nursery_settings');
   if (existingSettings) {
@@ -392,25 +392,27 @@ initializeSeeds();
 
 export const dbService = {
   // --- IMAGE UPLOAD ---
-  async uploadImage(file, folder = 'general') {
-    if (isFirebaseInitialized && storage) {
-      try {
-        const fileRef = ref(storage, `images/${folder}/${Date.now()}_${file.name}`);
-        const snapshot = await uploadBytes(fileRef, file);
-        const url = await getDownloadURL(fileRef);
-        return url;
-      } catch (err) {
-        console.error('Firebase Storage upload error:', err);
+  async uploadImage(file, folder = "plants") {
+    const formData = new FormData();
+
+    formData.append("file", file);
+    formData.append("upload_preset", "sivanjaneya-nursery");
+
+    const response = await fetch(
+      "https://api.cloudinary.com/v1_1/duxh3b86g/image/upload",
+      {
+        method: "POST",
+        body: formData,
       }
+    );
+
+    if (!response.ok) {
+      throw new Error("Image upload failed");
     }
-    
-    // Sandbox / local fallback: convert to base64 Data URL
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(reader.result);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
+
+    const data = await response.json();
+
+    return data.secure_url;
   },
 
   // --- SETTINGS ---
@@ -543,7 +545,7 @@ export const dbService = {
     const pPrice = Number(plantData.price);
     const finalPrice = pPrice < 1000 ? 1000 : pPrice;
     const newPlant = { ...plantData, id, price: finalPrice };
-    
+
     if (isFirebaseInitialized) {
       try {
         await setDoc(doc(firestoreDb, 'plants', id), newPlant);
