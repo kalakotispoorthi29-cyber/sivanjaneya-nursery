@@ -1001,11 +1001,13 @@ const Admin = () => {
                         {filteredPlants.map(plant => (
                           <tr key={plant.id} className="hover:bg-green-950/5">
                             <td className="py-2 px-4">
-                              <img 
-                                src={plant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=100'} 
-                                alt={plant.name}
-                                className="w-10 h-10 object-cover rounded-lg border border-green-950/20"
-                              />
+                              <div className="w-10 h-10 flex items-center justify-center bg-green-950/10 rounded-lg border border-green-950/20 overflow-hidden p-0.5 shrink-0">
+                                <img 
+                                  src={plant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=100'} 
+                                  alt={plant.name}
+                                  className="max-h-full max-w-full object-contain"
+                                />
+                              </div>
                             </td>
                             <td className="py-2 px-4">
                               <span className="font-bold text-white block">{plant.name}</span>

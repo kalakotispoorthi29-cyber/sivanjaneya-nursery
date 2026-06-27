@@ -8,6 +8,8 @@ const PlantCard = ({ plant }) => {
   const { addToCart, favorites, toggleFavorite, whatsappNumber } = useNursery();
   const isFav = favorites.includes(plant.id);
 
+  const [isLoaded, setIsLoaded] = React.useState(false);
+
   const stockColors = {
     'In Stock': 'bg-green-100 text-green-800 dark:bg-green-950/60 dark:text-green-300 border-green-200/50',
     'Low Stock': 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200/50',
@@ -29,12 +31,16 @@ const PlantCard = ({ plant }) => {
       className="glass-card rounded-2xl overflow-hidden flex flex-col h-full border border-gray-200 dark:border-gray-800 text-gray-800 dark:text-gray-100 bg-white dark:bg-[#0b1f14] shadow-sm hover:shadow-md transition-all duration-350"
     >
       {/* Plant Image Container */}
-      <div className="relative pt-[80%] overflow-hidden group">
-        <Link to={`/plant/${plant.id}`}>
+      <div className="relative h-64 sm:h-72 lg:h-80 flex items-center justify-center overflow-hidden bg-gray-50/50 dark:bg-[#07170e]/50 group">
+        <Link to={`/plant/${plant.id}`} className="w-full h-full flex items-center justify-center p-2">
           <img
             src={plant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=500'}
             alt={plant.name}
-            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+            loading="lazy"
+            onLoad={() => setIsLoaded(true)}
+            className={`w-full h-full object-contain transition-all duration-500 ease-out group-hover:scale-105 ${
+              isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         </Link>
         
@@ -85,18 +91,21 @@ const PlantCard = ({ plant }) => {
         </Link>
 
         {/* Quick Attributes Row */}
-        <div className="grid grid-cols-3 gap-1 py-2 my-2 border-y border-gray-100 dark:border-gray-800 text-[11px] text-gray-500 dark:text-gray-450">
-          <div className="flex flex-col items-center text-center">
-            <Sun className="w-3.5 h-3.5 text-amber-500 mb-0.5" />
-            <span className="truncate w-full font-medium">{plant.sunlight?.split(' ')[0]}</span>
+        <div className="py-2.5 my-2 border-y border-gray-100 dark:border-gray-800 text-[11px] text-gray-550 dark:text-gray-400 space-y-1.5">
+          <div className="flex items-center gap-2">
+            <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <span className="font-bold text-gray-705 dark:text-gray-300">Sunlight:</span>
+            <span className="font-semibold text-gray-600 dark:text-gray-400">{plant.sunlight}</span>
           </div>
-          <div className="flex flex-col items-center text-center border-x border-gray-100 dark:border-gray-800">
-            <Droplets className="w-3.5 h-3.5 text-blue-500 mb-0.5" />
-            <span className="truncate w-full font-medium">{plant.water?.split(' ')[0]}</span>
+          <div className="flex items-center gap-2">
+            <Droplets className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+            <span className="font-bold text-gray-705 dark:text-gray-300">Watering:</span>
+            <span className="font-semibold text-gray-600 dark:text-gray-400">{plant.water}</span>
           </div>
-          <div className="flex flex-col items-center text-center">
-            <Gauge className="w-3.5 h-3.5 text-primary-500 mb-0.5" />
-            <span className="truncate w-full font-medium">{plant.maintenance} Care</span>
+          <div className="flex items-center gap-2">
+            <Gauge className="w-3.5 h-3.5 text-primary-500 shrink-0" />
+            <span className="font-bold text-gray-705 dark:text-gray-300">Maintenance:</span>
+            <span className="font-semibold text-gray-600 dark:text-gray-400">{plant.maintenance} Care</span>
           </div>
         </div>
 

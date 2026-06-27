@@ -3,21 +3,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary-50: #eefdf4;
-  --color-primary-100: #d8fadb;
-  --color-primary-200: #b4f5bf;
-  --color-primary-350: #8ded9f;
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-350: #86efac;
   --color-primary-400: #4ade80;
   --color-primary-450: #22c55e;
-  --color-primary-500: #15803d;
-  --color-primary-600: #166534;
-  --color-primary-650: #155c30;
-  --color-primary-700: #14532d;
-  --color-primary-750: #114d29;
-  --color-primary-800: #0f4625;
-  --color-primary-850: #093b1d;
-  --color-primary-900: #022c16;
-  --color-primary-950: #011c0f;
+  --color-primary-500: #16a34a;
+  --color-primary-600: #16a34a;
+  --color-primary-650: #15803d;
+  --color-primary-700: #15803d;
+  --color-primary-750: #166534;
+  --color-primary-800: #14532d;
+  --color-primary-850: #14532d;
+  --color-primary-900: #14532d;
+  --color-primary-950: #052e16;
 
   --animate-float: float 3s ease-in-out infinite;
 
@@ -219,3 +219,185 @@ iframe {
 :root:not(.dark) .admin-console-wrapper label {
   color: #4b5563 !important;
 }
+
+/* ==========================================================================
+   Consistently Enforce Premium Dark Theme Colors globally in Dark Mode
+   ========================================================================== */
+
+/* Main page backgrounds */
+.dark,
+.dark .dark\:bg-\[\#020a05\],
+.dark .bg-\[\#020a05\],
+.dark .dark\:bg-\[\#020a05\]\/70,
+.dark .dark\:bg-\[\#020a05\]\/75,
+.dark .dark\:bg-\[\#020a05\]\/80,
+.dark .dark\:bg-\[\#020a05\]\/60,
+.dark .bg-gray-50.dark\:bg-\[\#020a05\],
+.dark div.bg-gray-50,
+.dark main.bg-gray-50,
+.dark section.bg-gray-50,
+.dark .admin-console-wrapper,
+.dark .dark\:bg-\[\#031309\]\/95 {
+  background-color: #1F1F22 !important;
+  color: #FFFFFF;
+}
+
+/* Navbar background */
+.dark header,
+.dark header.sticky,
+.dark header.sticky.bg-white\/70,
+.dark header.sticky.dark\:bg-\[\#020a05\]\/75,
+.dark .bg-\[\#111111\],
+.dark .dark\:bg-\[\#111111\] {
+  background-color: rgba(17, 17, 17, 0.8) !important;
+  background: rgba(17, 17, 17, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* Mobile bottom navigation */
+.dark .fixed.bottom-0.bg-white,
+.dark .fixed.bottom-0.dark\:bg-\[\#020a05\],
+.dark .bg-white.dark\:bg-\[\#020a05\] {
+  background-color: #111111 !important;
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Footer background */
+.dark footer,
+.dark footer.bg-gray-950,
+.dark .bg-\[\#181818\],
+.dark .dark\:bg-\[\#181818\] {
+  background-color: #181818 !important;
+  background: #181818 !important;
+}
+
+/* Primary cards & container overlays */
+.dark .glass-card,
+.dark .dark\:bg-\[\#0b1f14\],
+.dark .bg-\[\#0b1f14\],
+.dark .bg-white.dark\:bg-\[\#0b1f14\],
+.dark .dark\:bg-\[\#0b1f14\]\/50,
+.dark .dark\:bg-\[\#0b1f14\]\/30,
+.dark .bg-white\/40.dark\:bg-\[\#0b1f14\]\/30,
+.dark .bg-\[\#2A2B30\],
+.dark .dark\:bg-\[\#2A2B30\] {
+  background-color: #2A2B30 !important;
+  background: #2A2B30 !important;
+}
+
+/* Secondary cards & inner panels */
+.dark .dark\:bg-\[\#07170e\]\/50,
+.dark .bg-gray-50\/50.dark\:bg-\[\#07170e\]\/50,
+.dark .dark\:bg-\[\#07170e\],
+.dark .bg-\[\#07170e\],
+.dark .dark\:bg-\[\#05140d\],
+.dark .bg-\[\#05140d\],
+.dark .dark\:bg-\[\#081b10\],
+.dark .bg-\[\#081b10\],
+.dark .bg-\[\#081b10\]\/60,
+.dark .bg-\[\#081b10\]\/40,
+.dark .dark\:bg-\[\#0b2416\]\/70,
+.dark .dark\:bg-\[\#061b0f\]\/80,
+.dark .dark\:bg-\[\#0b2416\]\/50,
+.dark .dark\:bg-\[\#061b0f\]\/50,
+.dark .bg-\[\#26272B\],
+.dark .dark\:bg-\[\#26272B\] {
+  background-color: #26272B !important;
+  background: #26272B !important;
+}
+
+/* Form inputs & interactive widgets */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #2A2B30 !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9CA3AF !important;
+}
+
+/* Borders & Dividers */
+.dark .border,
+.dark .border-t,
+.dark .border-b,
+.dark .border-l,
+.dark .border-r,
+.dark .border-gray-200,
+.dark .dark\:border-gray-800,
+.dark .border-gray-100,
+.dark .dark\:border-gray-850,
+.dark .dark\:border-gray-855,
+.dark .border-gray-250,
+.dark .dark\:border-green-950\/20,
+.dark .dark\:border-green-950\/30,
+.dark .dark\:border-green-950\/40,
+.dark .dark\:border-green-900\/30,
+.dark .dark\:border-green-905\/30,
+.dark .border-green-950\/30,
+.dark .border-green-950\/35,
+.dark .border-green-950\/40,
+.dark .border-green-905\/30,
+.dark .border-green-900\/30,
+.dark .border-green-900\/40,
+.dark .divide-green-950\/15 > * + *,
+.dark .divide-gray-150 > * + *,
+.dark .dark\:divide-green-955\/15 > * + * {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Text Colors */
+.dark .text-white,
+.dark .dark\:text-white,
+.dark .text-gray-905,
+.dark .dark\:text-gray-100,
+.dark .text-gray-900,
+.dark .dark\:text-gray-900,
+.dark .text-gray-800 {
+  color: #FFFFFF !important;
+}
+
+.dark .text-gray-300,
+.dark .dark\:text-gray-300,
+.dark .text-gray-450,
+.dark .dark\:text-gray-150,
+.dark .text-gray-400,
+.dark .dark\:text-gray-400,
+.dark .text-gray-555 {
+  color: #D1D5DB !important;
+}
+
+.dark .text-gray-500,
+.dark .dark\:text-gray-500,
+.dark .dark\:text-gray-350,
+.dark .dark\:text-gray-455 {
+  color: #9CA3AF !important;
+}
+
+/* ==========================================================================
+   Shimmer Skeleton Loaders Animations
+   ========================================================================== */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #2A2B30 25%, #38393F 50%, #2A2B30 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+:root:not(.dark) .animate-shimmer {
+  background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
+  background-size: 200% 100%;
+}
+
+

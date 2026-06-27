@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useNursery } from '../context/NurseryContext';
+import { PlantDetailsSkeleton } from '../components/SkeletonLoader';
 import { 
   Heart, 
   ShoppingCart, 
@@ -12,7 +13,6 @@ import {
   CheckCircle,
   AlertCircle,
   HelpCircle,
-  RotateCw,
   Info,
   Calendar,
   ChevronDown,
@@ -39,7 +39,15 @@ const FAQ_ITEMS = [
 
 const PlantDetails = () => {
   const { id } = useParams();
-  const { plants, addToCart, favorites, toggleFavorite, whatsappNumber, reviews, addReview } = useNursery();
+  const { plants, loading, addToCart, favorites, toggleFavorite, whatsappNumber, reviews, addReview } = useNursery();
+
+  if (loading) {
+    return (
+      <div className="bg-gray-50 dark:bg-[#1F1F22] min-h-screen text-gray-800 dark:text-gray-100 py-8 sm:py-12">
+        <PlantDetailsSkeleton />
+      </div>
+    );
+  }
   
   const [quantity, setQuantity] = useState(1);
 
@@ -56,11 +64,7 @@ const PlantDetails = () => {
   const [activeImage, setActiveImage] = useState('');
   const [openFaq, setOpenFaq] = useState(null);
 
-  // 360 View Mode State
-  const [is360Mode, setIs360Mode] = useState(false);
-  const [spinRotation, setSpinRotation] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   // Find active plant
   const plant = useMemo(() => {
@@ -90,9 +94,12 @@ const PlantDetails = () => {
       setActiveImage('https://images.unsplash.com/photo-1545241047-6083a3684587?w=500');
     }
     setQuantity(1);
-    setIs360Mode(false);
-    setSpinRotation(0);
+    setIsLoaded(false);
   }, [plant]);
+
+  useEffect(() => {
+    setIsLoaded(false);
+  }, [activeImage]);
 
   if (!plant) {
     return (
@@ -123,41 +130,6 @@ const PlantDetails = () => {
     addToCart(plant, quantity);
   };
 
-  // Drag handlers for interactive 360° product spinner simulation
-  const handleMouseDown = (e) => {
-    if (!is360Mode) return;
-    setIsDragging(true);
-    setStartX(e.pageX);
-  };
-
-  const handleMouseMove = (e) => {
-    if (!isDragging || !is360Mode) return;
-    const currentX = e.pageX;
-    const diffX = currentX - startX;
-    // Map drag offset to rotation angles
-    setSpinRotation(prev => (prev + diffX * 0.4) % 360);
-    setStartX(currentX);
-  };
-
-  const handleMouseUpOrLeave = () => {
-    setIsDragging(false);
-  };
-
-  // Touch support for mobiles
-  const handleTouchStart = (e) => {
-    if (!is360Mode || e.touches.length === 0) return;
-    setIsDragging(true);
-    setStartX(e.touches[0].clientX);
-  };
-
-  const handleTouchMove = (e) => {
-    if (!isDragging || !is360Mode || e.touches.length === 0) return;
-    const currentX = e.touches[0].clientX;
-    const diffX = currentX - startX;
-    setSpinRotation(prev => (prev + diffX * 0.4) % 360);
-    setStartX(currentX);
-  };
-
   return (
     <div className="bg-gray-50 dark:bg-[#020a05] min-h-screen text-gray-800 dark:text-gray-100 transition-theme py-8 sm:py-12 px-4 text-left">
       <div className="max-w-7xl mx-auto">
@@ -179,35 +151,18 @@ const PlantDetails = () => {
             
             <div className="perspective-1000">
               <motion.div 
-                onMouseDown={handleMouseDown}
-                onMouseMove={handleMouseMove}
-                onMouseUp={handleMouseUpOrLeave}
-                onMouseLeave={handleMouseUpOrLeave}
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleMouseUpOrLeave}
-                style={{ 
-                  transformStyle: 'preserve-3d',
-                  transform: is360Mode ? `rotateY(${spinRotation}deg)` : 'rotateY(0deg)',
-                  cursor: is360Mode ? (isDragging ? 'grabbing' : 'grab') : 'default'
-                }}
-                className="relative pt-[95%] rounded-3xl overflow-hidden border border-gray-250 dark:border-green-950/20 shadow-sm bg-white dark:bg-[#0b1f14] transition-transform duration-100 ease-out select-none"
+                className="relative pt-[95%] rounded-3xl overflow-hidden border border-gray-250 dark:border-green-950/20 shadow-sm bg-gray-50/50 dark:bg-[#07170e]/50 transition-transform duration-100 ease-out select-none flex items-center justify-center"
               >
-                <img
-                  src={activeImage}
-                  alt={plant.name}
-                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                />
-                
-                {/* 360 indicator tag overlay */}
-                {is360Mode && (
-                  <div className="absolute inset-0 bg-black/10 flex flex-col items-center justify-center pointer-events-none">
-                    <div className="bg-black/60 text-white px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
-                      <RotateCw className="w-3.5 h-3.5 animate-spin" />
-                      <span>Drag to spin 360°</span>
-                    </div>
-                  </div>
-                )}
+                <div className="absolute inset-0 flex items-center justify-center p-0">
+                  <img
+                    src={activeImage}
+                    alt={plant.name}
+                    onLoad={() => setIsLoaded(true)}
+                    className={`max-h-full max-w-full object-contain pointer-events-none transition-all duration-300 ${
+                      isLoaded ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                </div>
 
                 {/* Favorite Button */}
                 <button
@@ -220,36 +175,22 @@ const PlantDetails = () => {
               </motion.div>
             </div>
 
-            {/* Selector controls for 360 mode and normal photos */}
+            {/* Selector controls for normal photos */}
             <div className="flex justify-between items-center gap-4">
               {/* Thumbnails Row */}
               <div className="flex gap-2">
                 {plant.images && plant.images.map((img, idx) => (
                   <button
                     key={idx}
-                    disabled={is360Mode}
                     onClick={() => setActiveImage(img)}
-                    className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-white dark:bg-gray-900 ${
-                      activeImage === img && !is360Mode ? 'border-primary-600 shadow-sm' : 'border-gray-200 dark:border-green-950/40 opacity-70 hover:opacity-100'
+                    className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-gray-50/50 dark:bg-[#07170e]/50 flex items-center justify-center p-1 ${
+                      activeImage === img ? 'border-primary-600 shadow-sm' : 'border-gray-200 dark:border-green-950/40 opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
+                    <img src={img} alt="" className="max-h-full max-w-full object-contain" />
                   </button>
                 ))}
               </div>
-
-              {/* 360 Button Switcher */}
-              <button
-                onClick={() => setIs360Mode(!is360Mode)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
-                  is360Mode 
-                    ? 'bg-amber-600 border-amber-600 text-white shadow-sm' 
-                    : 'bg-white dark:bg-[#020a05] border-gray-250 dark:border-green-950/30 text-gray-650'
-                }`}
-              >
-                <RotateCw className="w-3.5 h-3.5" />
-                <span>360° View</span>
-              </button>
             </div>
           </div>
 
@@ -528,12 +469,13 @@ const PlantDetails = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {relatedPlants.map((relPlant) => (
                 <div key={relPlant.id} className="h-full">
-                  <div className="relative pt-[70%] rounded-2xl overflow-hidden mb-3 group border border-gray-200 dark:border-green-950/20 bg-white dark:bg-gray-900">
-                    <Link to={`/plant/${relPlant.id}`}>
+                  <div className="relative h-48 sm:h-56 lg:h-64 flex items-center justify-center overflow-hidden mb-3 group border border-gray-200 dark:border-green-950/20 bg-gray-50/50 dark:bg-[#07170e]/50 rounded-2xl">
+                    <Link to={`/plant/${relPlant.id}`} className="w-full h-full flex items-center justify-center p-2">
                       <img
                         src={relPlant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=500'}
                         alt={relPlant.name}
-                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                        loading="lazy"
+                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-103"
                       />
                     </Link>
                   </div>
@@ -557,7 +499,7 @@ const PlantDetails = () => {
 const ReviewsSection = ({ plantId, plantReviews, averageRating, addReview }) => {
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState('');
-  const [rating, setRating] = useState(5);
+  const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
   const [comment, setComment] = useState('');
   const [image, setImage] = useState('');
@@ -569,6 +511,10 @@ const ReviewsSection = ({ plantId, plantReviews, averageRating, addReview }) => 
     e.preventDefault();
     if (!name.trim() || !comment.trim()) {
       alert('Please fill in all required fields.');
+      return;
+    }
+    if (rating === 0) {
+      alert('Please select a rating for your review.');
       return;
     }
     setIsSubmitting(true);
@@ -584,7 +530,7 @@ const ReviewsSection = ({ plantId, plantReviews, averageRating, addReview }) => 
       });
       setSuccess(true);
       setName('');
-      setRating(5);
+      setRating(0);
       setComment('');
       setImage('');
       setTimeout(() => {

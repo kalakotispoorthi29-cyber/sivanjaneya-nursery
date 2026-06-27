@@ -39,7 +39,7 @@ const Footer = () => {
     <footer className="bg-gray-950 text-gray-300 border-t border-green-950 mt-auto transition-theme text-left">
 
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-32 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand Philosophy */}
           <div className="space-y-5">

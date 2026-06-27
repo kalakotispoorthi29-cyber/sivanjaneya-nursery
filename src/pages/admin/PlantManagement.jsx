@@ -5,10 +5,11 @@ import { useNursery } from '../../context/NurseryContext';
 import ImageUpload from '../../components/ImageUpload';
 import { createPortal } from 'react-dom';
 import { generatePDFReport } from '../../utils/pdfGenerator';
+import { TableSkeleton } from '../../components/SkeletonLoader';
 
 const PlantManagement = () => {
   const { 
-    plants, addPlant, updatePlant, deletePlant, 
+    plants, loading, addPlant, updatePlant, deletePlant, 
     BASE_CATEGORIES, dynamicCategories 
   } = useNursery();
 
@@ -227,76 +228,88 @@ const PlantManagement = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-green-950/15">
-            {filteredPlants.map(plant => (
-              <tr key={plant.id} className="hover:bg-green-950/5">
-                <td className="py-2 px-4">
-                  <img 
-                    src={plant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=100'} 
-                    alt={plant.name}
-                    className="w-10 h-10 object-cover rounded-lg border border-green-950/20"
-                  />
-                </td>
-                <td className="py-2 px-4">
-                  <span className="font-bold text-white block">{plant.name}</span>
-                  <span className="text-[10px] italic text-gray-400">{plant.scientificName}</span>
-                </td>
-                <td className="py-2 px-4 text-gray-400">{plant.category}</td>
-                <td className="py-2 px-4 font-bold text-primary-450">₹{plant.price}</td>
-                <td className="py-2 px-4 text-gray-300">{plant.stockCount}</td>
-                <td className="py-2 px-4">
-                  <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${
-                    plant.stockStatus === 'Out of Stock' 
-                      ? 'bg-rose-500/10 text-rose-500 border border-rose-500/20'
-                      : plant.stockStatus === 'Low Stock' || plant.stockCount <= (plant.lowStockLimit || 10)
-                        ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
-                        : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
-                  }`}>
-                    {plant.stockStatus}
-                  </span>
-                </td>
-                <td className="py-2 px-4 text-right flex justify-end gap-1.5 mt-1">
-                  <button
-                    onClick={() => handleRestock(plant.id, plant.stockCount)}
-                    className="p-1 bg-green-950/40 text-green-400 hover:text-white rounded border border-green-900/30"
-                    title="Restock +50"
-                  >
-                    +50
-                  </button>
-                  <button
-                    onClick={() => handleOpenEditPlant(plant)}
-                    className="p-1 bg-green-950/30 border border-green-900/40 rounded hover:bg-green-900/30 text-primary-400 cursor-pointer"
-                    title="Edit specs"
-                  >
-                    <Edit className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    onClick={async () => {
-                      const dup = { 
-                        ...plant, 
-                        id: `p_dup_${Date.now()}`, 
-                        name: `${plant.name} (Copy)` 
-                      };
-                      await addPlant(dup);
-                    }}
-                    className="p-1 bg-green-950/30 border border-green-900/40 rounded hover:bg-green-900/30 text-amber-500 cursor-pointer"
-                    title="Duplicate"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    onClick={async () => {
-                      if (window.confirm(`Are you sure you want to delete ${plant.name}?`)) {
-                        await deletePlant(plant.id);
-                      }
-                    }}
-                    className="p-1 bg-green-950/30 border border-green-900/40 rounded hover:bg-red-500/10 text-red-500 cursor-pointer"
-                    title="Delete record"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+            {loading ? (
+              <TableSkeleton columns={7} rows={6} />
+            ) : filteredPlants.length === 0 ? (
+              <tr>
+                <td colSpan="7" className="py-8 text-center text-gray-500 font-semibold">
+                  No plants found.
                 </td>
               </tr>
-            ))}
+            ) : (
+              filteredPlants.map(plant => (
+                <tr key={plant.id} className="hover:bg-green-950/5">
+                  <td className="py-2 px-4">
+                    <div className="w-10 h-10 flex items-center justify-center bg-green-950/10 rounded-lg border border-green-950/20 overflow-hidden p-0.5 shrink-0">
+                      <img 
+                        src={plant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=100'} 
+                        alt={plant.name}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                  </td>
+                  <td className="py-2 px-4">
+                    <span className="font-bold text-white block">{plant.name}</span>
+                    <span className="text-[10px] italic text-gray-400">{plant.scientificName}</span>
+                  </td>
+                  <td className="py-2 px-4 text-gray-400">{plant.category}</td>
+                  <td className="py-2 px-4 font-bold text-primary-450">₹{plant.price}</td>
+                  <td className="py-2 px-4 text-gray-300">{plant.stockCount}</td>
+                  <td className="py-2 px-4">
+                    <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${
+                      plant.stockStatus === 'Out of Stock' 
+                        ? 'bg-rose-500/10 text-rose-500 border border-rose-500/20'
+                        : plant.stockStatus === 'Low Stock' || plant.stockCount <= (plant.lowStockLimit || 10)
+                          ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
+                          : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
+                    }`}>
+                      {plant.stockStatus}
+                    </span>
+                  </td>
+                  <td className="py-2 px-4 text-right flex justify-end gap-1.5 mt-1">
+                    <button
+                      onClick={() => handleRestock(plant.id, plant.stockCount)}
+                      className="p-1 bg-green-950/40 text-green-400 hover:text-white rounded border border-green-900/30"
+                      title="Restock +50"
+                    >
+                      +50
+                    </button>
+                    <button
+                      onClick={() => handleOpenEditPlant(plant)}
+                      className="p-1 bg-green-950/30 border border-green-900/40 rounded hover:bg-green-900/30 text-primary-400 cursor-pointer"
+                      title="Edit specs"
+                    >
+                      <Edit className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={async () => {
+                        const dup = { 
+                          ...plant, 
+                          id: `p_dup_${Date.now()}`, 
+                          name: `${plant.name} (Copy)` 
+                        };
+                        await addPlant(dup);
+                      }}
+                      className="p-1 bg-green-950/30 border border-green-900/40 rounded hover:bg-green-900/30 text-amber-500 cursor-pointer"
+                      title="Duplicate"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={async () => {
+                        if (window.confirm(`Are you sure you want to delete ${plant.name}?`)) {
+                          await deletePlant(plant.id);
+                        }
+                      }}
+                      className="p-1 bg-green-950/30 border border-green-900/40 rounded hover:bg-red-500/10 text-red-500 cursor-pointer"
+                      title="Delete record"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>

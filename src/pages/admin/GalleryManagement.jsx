@@ -4,9 +4,10 @@ import { Search, PlusCircle, Trash2, ImageIcon } from 'lucide-react';
 import { useNursery } from '../../context/NurseryContext';
 import ImageUpload from '../../components/ImageUpload';
 import { createPortal } from 'react-dom';
+import { TableSkeleton, Shimmer } from '../../components/SkeletonLoader';
 
 const GalleryManagement = () => {
-  const { gallery, addGalleryMedia, deleteGalleryMedia } = useNursery();
+  const { gallery, loading, addGalleryMedia, deleteGalleryMedia } = useNursery();
 
   const [gallerySearch, setGallerySearch] = useState('');
   const [galleryFilterCategory, setGalleryFilterCategory] = useState('All');
@@ -90,7 +91,15 @@ const GalleryManagement = () => {
       </div>
 
       {/* Gallery Grid */}
-      {filteredGallery.length === 0 ? (
+      {loading ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+            <div key={i} className="group relative rounded-xl overflow-hidden border border-gray-200 dark:border-green-955/20 bg-gray-100 dark:bg-green-955/10 aspect-square">
+              <Shimmer className="w-full h-full" />
+            </div>
+          ))}
+        </div>
+      ) : filteredGallery.length === 0 ? (
         <p className="text-xs text-gray-500 py-12 text-center">No images found in this category.</p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">

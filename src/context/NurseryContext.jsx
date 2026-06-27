@@ -35,7 +35,7 @@ export const NurseryProvider = ({ children }) => {
   // Theme state
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('nursery_dark_mode');
-    return saved ? JSON.parse(saved) : false;
+    return saved !== null ? JSON.parse(saved) : true;
   });
 
   // Data states

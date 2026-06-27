@@ -244,11 +244,14 @@ const Cart = () => {
                   key={item.plant.id}
                   className="glass-card p-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b1f14] flex gap-4 items-center"
                 >
-                  <img
-                    src={item.plant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=500'}
-                    alt={item.plant.name}
-                    className="w-20 h-20 object-cover rounded-xl shrink-0 border border-gray-100 dark:border-gray-800"
-                  />
+                  <div className="w-20 h-20 flex items-center justify-center bg-gray-50/50 dark:bg-[#07170e]/50 rounded-xl shrink-0 border border-gray-100 dark:border-gray-800 overflow-hidden p-0">
+                    <img
+                      src={item.plant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=500'}
+                      alt={item.plant.name}
+                      loading="lazy"
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
                   <div className="flex-grow min-w-0">
                     <h3 className="font-serif font-bold text-sm sm:text-base text-gray-905 dark:text-white truncate">
                       {item.plant.name}

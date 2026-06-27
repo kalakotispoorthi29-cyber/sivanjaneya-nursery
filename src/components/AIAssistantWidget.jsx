@@ -367,11 +367,13 @@ const AIAssistantWidget = () => {
                           if (!plant) return null;
                           return (
                             <div key={plant.id} className="p-3 rounded-2xl border border-green-950/30 bg-[#061b0f]/80 backdrop-blur-sm flex gap-3 text-left">
-                              <img 
-                                src={plant.images?.[0] || 'https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?w=200'} 
-                                alt={plant.name}
-                                className="w-14 h-14 rounded-xl object-cover border border-green-950/30 shrink-0"
-                              />
+                              <div className="w-14 h-14 flex items-center justify-center bg-[#05140d] rounded-xl border border-green-950/30 shrink-0 overflow-hidden p-0">
+                                <img 
+                                  src={plant.images?.[0] || 'https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?w=200'} 
+                                  alt={plant.name}
+                                  className="max-h-full max-w-full object-contain"
+                                />
+                              </div>
                               <div className="flex-grow flex flex-col justify-between">
                                 <div className="space-y-0.5">
                                   <h4 className="text-xs font-bold text-white leading-tight">{plant.name}</h4>

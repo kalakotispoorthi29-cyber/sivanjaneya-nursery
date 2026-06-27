@@ -2,9 +2,10 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, ChevronDown, ChevronUp } from 'lucide-react';
 import { useNursery } from '../../context/NurseryContext';
+import { TableSkeleton } from '../../components/SkeletonLoader';
 
 const InquiryManagement = () => {
-  const { orders, updateOrderStatus, addOrderNote } = useNursery();
+  const { orders, loading, updateOrderStatus, addOrderNote } = useNursery();
 
   const [inquirySearch, setInquirySearch] = useState('');
   const [inquiryFilterStatus, setInquiryFilterStatus] = useState('All');
@@ -74,7 +75,21 @@ const InquiryManagement = () => {
 
       {/* Accordion list */}
       <div className="space-y-4">
-        {filteredInquiries.length === 0 ? (
+        {loading ? (
+          [1, 2, 3].map((i) => (
+            <div key={i} className="p-5 bg-gray-50 dark:bg-[#26272B] border border-gray-200 dark:border-green-955/20 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-2 w-1/3">
+                <div className="h-3 w-20 bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+                <div className="h-5 w-full bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-5 w-24 bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+                <div className="h-5 w-20 bg-gray-300 dark:bg-gray-700 rounded-full animate-shimmer" />
+                <div className="w-4 h-4 bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+              </div>
+            </div>
+          ))
+        ) : filteredInquiries.length === 0 ? (
           <p className="text-xs text-gray-500 py-12 text-center">No customer inquiries match current filters.</p>
         ) : (
           filteredInquiries.map(inquiry => {

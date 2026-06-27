@@ -4,9 +4,10 @@ import { BookOpen, PlusCircle, Edit, Trash2 } from 'lucide-react';
 import { useNursery } from '../../context/NurseryContext';
 import ImageUpload from '../../components/ImageUpload';
 import { createPortal } from 'react-dom';
+import { TableSkeleton } from '../../components/SkeletonLoader';
 
 const BlogManagement = () => {
-  const { blogs, addBlog, updateBlog, deleteBlog, currentUser } = useNursery();
+  const { blogs, loading, addBlog, updateBlog, deleteBlog, currentUser } = useNursery();
 
   const [showBlogModal, setShowBlogModal] = useState(false);
   const [editingBlog, setEditingBlog] = useState(null);
@@ -80,7 +81,21 @@ const BlogManagement = () => {
 
       {/* Blog list */}
       <div className="space-y-4">
-        {!blogs || blogs.length === 0 ? (
+        {loading ? (
+          [1, 2, 3].map((i) => (
+            <div key={i} className="p-4 bg-gray-50 dark:bg-[#26272B] border border-gray-200 dark:border-green-950/20 rounded-2xl flex justify-between items-center gap-4">
+              <div className="space-y-2 w-1/2">
+                <div className="h-3 w-16 bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+                <div className="h-5 w-full bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+                <div className="h-3 w-3/4 bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+              </div>
+              <div className="flex gap-2">
+                <div className="w-8 h-8 bg-gray-300 dark:bg-gray-700 rounded-lg animate-shimmer" />
+                <div className="w-8 h-8 bg-gray-300 dark:bg-gray-700 rounded-lg animate-shimmer" />
+              </div>
+            </div>
+          ))
+        ) : !blogs || blogs.length === 0 ? (
           <p className="text-xs text-gray-500 py-12 text-center">No blogs cataloged in database.</p>
         ) : (
           blogs.map(blog => (

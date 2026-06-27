@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { useNursery } from '../context/NurseryContext';
+import { BlogCardSkeleton } from '../components/SkeletonLoader';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, User, Calendar, Clock, X, ChevronRight } from 'lucide-react';
 
 const Blog = () => {
-  const { blogs } = useNursery();
+  const { blogs, loading } = useNursery();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activePost, setActivePost] = useState(null);
 
@@ -50,65 +51,75 @@ const Blog = () => {
 
         {/* Blog Posts Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          {filteredBlogs.map((post, idx) => (
-            <motion.article
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.15 }}
-              key={post.id}
-              className="glass-card rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b1f14] shadow-sm hover:shadow-md flex flex-col h-full"
-            >
-              {/* Post Image */}
-              <div className="relative pt-[55%] overflow-hidden">
-                <img
-                  src={post.image || 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80'}
-                  alt={post.title}
-                  className="absolute inset-0 w-full h-full object-cover hover:scale-101 transition-transform duration-500"
-                />
-                <span className="absolute bottom-4 left-4 bg-primary-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg shadow-md">
-                  {post.category}
-                </span>
-              </div>
-
-              {/* Body */}
-              <div className="p-6 flex flex-col flex-grow justify-between">
-                <div className="space-y-3">
-                  {/* Meta stats */}
-                  <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-gray-400 dark:text-gray-450">
-                    <span className="flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5 text-primary-500" />
-                      {post.author}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {post.date}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5" />
-                      {post.readTime}
-                    </span>
-                  </div>
-
-                  <h2 className="font-serif font-bold text-lg sm:text-xl text-gray-900 dark:text-white leading-snug hover:text-primary-600 transition-colors">
-                    {post.title}
-                  </h2>
-                  
-                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed font-semibold">
-                    {post.excerpt}
-                  </p>
+          {loading ? (
+            [1, 2, 3, 4].map((i) => (
+              <BlogCardSkeleton key={i} />
+            ))
+          ) : filteredBlogs.length === 0 ? (
+            <div className="col-span-2 text-center py-12">
+              <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">No blog posts found in this category.</p>
+            </div>
+          ) : (
+            filteredBlogs.map((post, idx) => (
+              <motion.article
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.15 }}
+                key={post.id}
+                className="glass-card rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b1f14] shadow-sm hover:shadow-md flex flex-col h-full"
+              >
+                {/* Post Image */}
+                <div className="relative pt-[55%] overflow-hidden">
+                  <img
+                    src={post.image || 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80'}
+                    alt={post.title}
+                    className="absolute inset-0 w-full h-full object-cover hover:scale-101 transition-transform duration-500"
+                  />
+                  <span className="absolute bottom-4 left-4 bg-primary-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg shadow-md">
+                    {post.category}
+                  </span>
                 </div>
 
-                <button
-                  onClick={() => setActivePost(post)}
-                  className="mt-6 flex items-center gap-1 text-xs font-bold text-primary-600 dark:text-primary-400 hover:underline w-fit cursor-pointer"
-                >
-                  <span>Read Article</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </motion.article>
-          ))}
+                {/* Body */}
+                <div className="p-6 flex flex-col flex-grow justify-between">
+                  <div className="space-y-3">
+                    {/* Meta stats */}
+                    <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-gray-400 dark:text-gray-450">
+                      <span className="flex items-center gap-1.5">
+                        <User className="w-3.5 h-3.5 text-primary-500" />
+                        {post.author}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {post.date}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5" />
+                        {post.readTime}
+                      </span>
+                    </div>
+
+                    <h2 className="font-serif font-bold text-lg sm:text-xl text-gray-900 dark:text-white leading-snug hover:text-primary-600 transition-colors">
+                      {post.title}
+                    </h2>
+                    
+                    <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed font-semibold">
+                      {post.excerpt}
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => setActivePost(post)}
+                    className="mt-6 flex items-center gap-1 text-xs font-bold text-primary-600 dark:text-primary-400 hover:underline w-fit cursor-pointer"
+                  >
+                    <span>Read Article</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </motion.article>
+            ))
+          )}
         </div>
 
         {/* Read Full Post Lightbox Overlay */}

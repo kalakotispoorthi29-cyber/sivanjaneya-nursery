@@ -60,7 +60,7 @@ const AppContent = () => {
       {!isAdminRoute && <Navbar />}
       
       {/* Main Routing Panel */}
-      <main className="flex-grow pb-20 md:pb-0">
+      <main className="flex-grow pb-32 md:pb-0">
         <Routes>
           {/* Main Website Routes */}
           <Route path="/" element={<Home />} />

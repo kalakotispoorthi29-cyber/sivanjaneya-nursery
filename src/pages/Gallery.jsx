@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useNursery } from '../context/NurseryContext';
+import { GallerySkeleton } from '../components/SkeletonLoader';
 
 const Gallery = () => {
-  const { gallery } = useNursery();
+  const { gallery, loading } = useNursery();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeImageIndex, setActiveImageIndex] = useState(null);
 
@@ -82,7 +83,9 @@ const Gallery = () => {
         </div>
 
         {/* Masonry Grid */}
-        {filteredImages.length === 0 ? (
+        {loading ? (
+          <GallerySkeleton />
+        ) : filteredImages.length === 0 ? (
           <p className="text-xs text-gray-500 py-12 text-center">No images found in this category.</p>
         ) : (
           <motion.div 

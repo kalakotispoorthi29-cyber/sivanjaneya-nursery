@@ -5,10 +5,11 @@ import { Link } from 'react-router-dom';
 import { useNursery } from '../../context/NurseryContext';
 import ImageUpload from '../../components/ImageUpload';
 import { createPortal } from 'react-dom';
+import { TableSkeleton } from '../../components/SkeletonLoader';
 
 const ReviewsManagement = () => {
   const { 
-    reviews, plants, addReview, updateReview, 
+    reviews, loading, plants, addReview, updateReview, 
     approveReview, hideReview, toggleFeatureReview, deleteReview 
   } = useNursery();
 
@@ -126,7 +127,25 @@ const ReviewsManagement = () => {
 
       {/* Reviews List */}
       <div className="space-y-4">
-        {filteredReviews.length === 0 ? (
+        {loading ? (
+          [1, 2, 3].map((i) => (
+            <div key={i} className="p-4 bg-gray-50 dark:bg-[#26272B] border border-gray-200 dark:border-green-955/20 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="space-y-2 w-2/3">
+                <div className="flex gap-2">
+                  <div className="h-4 w-12 bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+                  <div className="h-4 w-20 bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+                </div>
+                <div className="h-5 w-48 bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+                <div className="h-4 w-32 bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+                <div className="h-4 w-full bg-gray-300 dark:bg-gray-700 rounded animate-shimmer" />
+              </div>
+              <div className="flex gap-2 shrink-0">
+                <div className="h-8 w-16 bg-gray-300 dark:bg-gray-700 rounded-lg animate-shimmer" />
+                <div className="h-8 w-16 bg-gray-300 dark:bg-gray-700 rounded-lg animate-shimmer" />
+              </div>
+            </div>
+          ))
+        ) : filteredReviews.length === 0 ? (
           <p className="text-xs text-gray-500 py-12 text-center">No reviews match the selected filters.</p>
         ) : (
           filteredReviews.map(review => {

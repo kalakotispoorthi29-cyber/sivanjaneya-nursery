@@ -130,12 +130,12 @@ const ImageUpload = ({ images = [], onChange, multiple = false, folder = 'genera
           {imageList.map((url, idx) => (
             <div
               key={idx}
-              className="group relative rounded-xl overflow-hidden aspect-square border border-gray-200 bg-gray-100 dark:border-green-950/20 dark:bg-[#020a05]/40 flex items-center justify-center shadow-md hover:border-emerald-500/20 transition"
+              className="group relative rounded-xl overflow-hidden aspect-square border border-gray-200 bg-gray-100 dark:border-green-950/20 dark:bg-[#020a05]/40 flex items-center justify-center shadow-md hover:border-emerald-500/20 transition p-0"
             >
               <img
                 src={url}
                 alt="Preview"
-                className="w-full h-full object-cover"
+                className="max-h-full max-w-full object-contain"
               />
               <button
                 type="button"

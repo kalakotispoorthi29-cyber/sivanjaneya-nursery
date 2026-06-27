@@ -11,7 +11,7 @@ import {
   where,
   orderBy
 } from 'firebase/firestore';
-
+import imageCompression from "browser-image-compression";
 import { db as firestoreDb, isFirebaseInitialized, storage } from './firebase';
 
 // SEED DATA FOR DEMO MODE
@@ -393,10 +393,20 @@ initializeSeeds();
 export const dbService = {
   // --- IMAGE UPLOAD ---
   async uploadImage(file, folder = "plants") {
-    const formData = new FormData();
 
-    formData.append("file", file);
+    // Compress image before upload
+    const options = {
+      maxSizeMB: 0.4,          // Compress to around 400 KB
+      maxWidthOrHeight: 1200,  // Resize if larger
+      useWebWorker: true,
+    };
+
+    const compressedFile = await imageCompression(file, options);
+
+    const formData = new FormData();
+    formData.append("file", compressedFile);
     formData.append("upload_preset", "sivanjaneya-nursery");
+    formData.append("folder", folder);
 
     const response = await fetch(
       "https://api.cloudinary.com/v1_1/duxh3b86g/image/upload",

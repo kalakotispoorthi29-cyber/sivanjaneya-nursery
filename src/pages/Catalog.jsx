@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useNursery } from '../context/NurseryContext';
 import PlantCard from '../components/PlantCard';
+import { PlantCardSkeleton } from '../components/SkeletonLoader';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Search, 
@@ -375,9 +376,10 @@ const Catalog = () => {
           <div className="flex-grow w-full space-y-8">
             
             {loading ? (
-              <div className="h-96 flex flex-col items-center justify-center gap-3">
-                <div className="w-12 h-12 border-4 border-primary-200 border-t-primary-650 rounded-full animate-spin" />
-                <span className="text-sm font-semibold text-gray-500 dark:text-gray-400">Loading plants database...</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <PlantCardSkeleton key={i} />
+                ))}
               </div>
             ) : filteredPlants.length === 0 ? (
               <div className="glass-card p-12 rounded-3xl border border-gray-200 dark:border-gray-855 flex flex-col items-center justify-center text-center max-w-lg mx-auto bg-white/40 dark:bg-[#0b1f14]/30">
@@ -414,10 +416,10 @@ const Catalog = () => {
                           {/* Floating comparison badge controller */}
                           <button
                             onClick={() => handleToggleCompare(plant)}
-                            className={`absolute top-14 right-3 p-2 rounded-full glass-panel shadow-sm hover:scale-105 transition-all z-10 cursor-pointer ${
+                            className={`absolute top-14 right-3 p-2 rounded-full glass-panel shadow-sm hover:scale-105 transition-all z-30 cursor-pointer ${
                               isComparing 
-                                ? 'bg-primary-600 border-primary-500 text-white font-bold' 
-                                : 'bg-white hover:bg-gray-100 text-gray-500 dark:text-gray-300'
+                                ? 'bg-primary-600 border-primary-550 text-white font-bold' 
+                                : 'bg-white dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-300'
                             }`}
                             title={isComparing ? 'Remove from Compare' : 'Compare plant specifications'}
                           >
@@ -440,11 +442,14 @@ const Catalog = () => {
                           key={plant.id}
                           className="glass-card p-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b1f14] flex flex-col sm:flex-row gap-4 items-center relative"
                         >
-                          <img
-                            src={plant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=500'}
-                            alt={plant.name}
-                            className="w-full sm:w-32 h-32 object-cover rounded-xl shrink-0 border border-gray-100 dark:border-gray-800"
-                          />
+                          <div className="w-full sm:w-32 h-32 flex items-center justify-center bg-gray-50/50 dark:bg-[#07170e]/50 rounded-xl shrink-0 border border-gray-100 dark:border-gray-800 overflow-hidden p-0">
+                             <img
+                               src={plant.images?.[0] || 'https://images.unsplash.com/photo-1545241047-6083a3684587?w=500'}
+                               alt={plant.name}
+                               loading="lazy"
+                               className="max-h-full max-w-full object-contain"
+                             />
+                           </div>
                           <div className="flex-grow space-y-1.5 w-full">
                             <div className="flex items-center justify-between">
                               <span className="text-[10px] font-bold uppercase tracking-wider text-primary-600 dark:text-primary-455">
@@ -525,11 +530,14 @@ const Catalog = () => {
                       key={plant.id}
                       className="glass-card p-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b1f14] flex gap-3 items-center"
                     >
-                      <img
-                        src={plant.images?.[0]}
-                        alt={plant.name}
-                        className="w-12 h-12 object-cover rounded-xl shrink-0"
-                      />
+                      <div className="w-12 h-12 flex items-center justify-center bg-gray-50/50 dark:bg-[#07170e]/50 rounded-xl shrink-0 overflow-hidden p-1">
+                        <img
+                          src={plant.images?.[0]}
+                          alt={plant.name}
+                          loading="lazy"
+                          className="max-h-full max-w-full object-contain"
+                        />
+                      </div>
                       <div className="min-w-0">
                         <Link 
                           to={`/plant/${plant.id}`} 
@@ -554,7 +562,7 @@ const Catalog = () => {
         <motion.div
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-35 max-w-md w-full px-4"
+          className="fixed bottom-28 md:bottom-6 left-1/2 -translate-x-1/2 z-45 max-w-md w-full px-4"
         >
           <div className="bg-[#0b1f14] text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center justify-between border border-primary-500/25 backdrop-blur-md">
             <div className="flex items-center gap-2.5">
@@ -617,7 +625,9 @@ const Catalog = () => {
                     {compareList.map(plant => (
                       <th key={plant.id} className="py-3 px-4 min-w-[150px]">
                         <div className="flex items-center gap-2">
-                          <img src={plant.images?.[0]} alt="" className="w-10 h-10 object-cover rounded-lg border border-gray-150" />
+                           <div className="w-10 h-10 flex items-center justify-center bg-gray-50/50 dark:bg-[#07170e]/50 rounded-lg border border-gray-150 dark:border-green-950/20 overflow-hidden p-0.5 shrink-0">
+                             <img src={plant.images?.[0]} alt="" className="max-h-full max-w-full object-contain" />
+                           </div>
                           <div>
                             <span className="font-serif font-bold block">{plant.name}</span>
                             <span className="text-[10px] text-gray-450 block truncate">{plant.scientificName}</span>
